@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MKKAY - خلي عربيتك تتكلم لغة المستقبل</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+color: #e0e0e0;
+            background: var(--bg-primary);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Dark Theme */
+        :root {
+--bg-primary: #121212;
+--bg-secondary: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --accent-blue: #00d4ff;
+            --accent-orange: #ff6b35;
+            --accent-glow: rgba(0, 212, 255, 0.3);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+background: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-primary);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="50%"><stop offset="0%" stop-color="%2300d4ff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ff6b35" stop-opacity="0.05"/></radialGradient></defs><circle cx="20" cy="20" r="1" fill="url(%23g)"><animate attributeName="r" values="1;2;1" dur="3s" repeatCount="indefinite"/></circle><circle cx="80" cy="80" r="1.5" fill="url(%23g)"><animate attributeName="r" values="1.5;3;1.5" dur="4s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 20s ease-in-out infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* About */
+        #about {
+            background: var(--bg-secondary);
+        }
+
+.about-content {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n            text-align: center;\n            gap: 2rem;
+            gap: 4rem;
+            align-items: center;
+        }
+
+.about-text {\n            font-size: 1.2rem;\n            text-align: center;\n            max-width: 600px;\n        }
+
+        .about-text h3 {
+            color: var(--accent-blue);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+        }
+
+        /* Services */
+        #services .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 107, 53, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .service-card:hover::before {
+            left: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(255, 107, 53, 0.3);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            color: var(--accent-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Before After */
+        #comparison {
+            background: var(--bg-primary);
+        }
+
+        .comparison-container {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .comparison-card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .comparison-card.old {
+            border: 2px solid #666;
+        }
+
+        .comparison-card.new {
+            border: 2px solid var(--accent-blue);
+            box-shadow: 0 0 50px var(--accent-glow);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .old-badge {
+            background: #333;
+            color: #ccc;
+        }
+
+        .new-badge {
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            color: white;
+        }
+
+        /* Why Choose */
+        #why-us {
+            background: var(--bg-secondary);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: var(--bg-primary);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .testimonial.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stars {
+            color: var(--accent-orange);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .customer-info {
+            margin-top: 1.5rem;
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        /* Contact */
+        #contact {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(-10px);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--accent-blue);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(45deg, var(--accent-blue), var(--accent-orange));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            text-align: center;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                height: calc(100vh - 70px);
+                width: 300px;
+background: rgba(18, 18, 18, 0.98);
+                flex-direction: column;
+                justify-content: start;
+                align-items: center;
+                padding-top: 2rem;
+                transition: right 0.3s ease;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            section {
+                padding: 80px 1.5rem;
+            }
+
+            .about-content,\n            .contact-content {\n                gap: 2rem;\n            }
+
+            .comparison-container {
+                flex-direction: column;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">MKK<span style="color: var(--accent-orange);">AY</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">عن الشركة</a></li>
+                <li><a href="#services">الخدمات</a></li>
+                <li><a href="#why-us">لماذا نحن</a></li>
+                <li><a href="#testimonials">آراء العملاء</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>خلي عربيتك تتكلم لغة المستقبل 🚗</h1>
+            <p>سوفت وير حديث = أداء أقوى، أمان أعلى، رفاهية أكتر<br>
+            <small style="font-size: 0.8em; color: var(--text-secondary);">Modern Software = Better Performance, Higher Safety, More Luxury</small></p>
+            <a href="#contact" class="cta-button">احجز الآن</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="animate-on-scroll">
+        <h2 class="section-title">عن MKKAY</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>MKKAY Automotive Software Solutions</h3>
+                <p>في MKKAY بنحول عربياتك القديمة لتجربة قيادة مستقبلية. بنرقّي أنظمة الـ ECU، الملاحة، واجهة المستخدم، وأنظمة السلامة بأحدث التقنيات العالمية.</p>
+                <p><strong>متخصصين في السوق المصري</strong> - نعرف كل موديل وكل مشكلة!</p>
+                <div class="tech-features">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                        <h4>أداء فائق</h4>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h4>أمان متطور</h4>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-car"></i></div>
+                        <h4>توافق كامل</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="animate-on-scroll">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-microchip"></i></div>
+                <h3>ترقية ECU</h3>
+                <p>تحسين استجابة المحرك والأداء العام</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <h3>تحديث الملاحة</h3>
+                <p>خرائط حديثة ودقيقة مع دعم GPS متقدم</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-tachometer-alt"></i></div>
+                <h3>تحسين الأداء</h3>
+                <p>زيادة القوة والتوفير في الوقود</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-life-ring"></i></div>
+                <h3>أنظمة السلامة</h3>
+                <p>كاميرات، رادارات، وتحذيرات متقدمة</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-music"></i></div>
+                <h3>ترفيه متطور</h3>
+                <p>شاشة كبيرة، Apple CarPlay، Android Auto</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before After Comparison -->
+    <section id="comparison" class="animate-on-scroll">
+        <h2 class="section-title">قبل وبعد مع MKKAY</h2>
+        <div class="comparison-container">
+            <div class="comparison-card old">
+                <div class="status-badge old-badge">قبل الترقية</div>
+                <div style="font-size: 4rem; color: #666; margin-bottom: 1rem;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>نظام قديم</h3>
+                <ul style="text-align: right; margin-top: 1rem;">
+                    <li>بطيء في الاستجابة</li>
+                    <li>خرائط قديمة</li>
+                    <li>استهلاك وقود عالي</li>
+                    <li>سلامة أساسية</li>
+                </ul>
+            </div>
+            <div class="comparison-card new">
+                <div class="status-badge new-badge">بعد الترقية</div>
+                <div style="font-size: 4rem; color: var(--accent-blue); margin-bottom: 1rem;">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>نظام MKKAY</h3>
+                <ul style="text-align: right; margin-top: 1rem;">
+                    <li>استجابة فورية ⚡</li>
+                    <li>خرائط حديثة 📱</li>
+                    <li>توفير وقود 20% ⛽</li>
+                    <li>سلامة متقدمة 🛡️</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="animate-on-scroll">
+        <h2 class="section-title">لماذا تختار MKKAY؟</h2>
+        <div class="why-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                <h4>أداء أسرع بنسبة 300%</h4>
+                <p>عربيتك هتحس زي الجديدة!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h4>أمان عالمي المستوى</h4>
+                <p>حماية شاملة ليك ولعائلتك</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
+                <h4>توفير فلوس كبير</h4>
+                <p>بدل ما تشتري عربية جديدة!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-tools"></i></div>
+                <h4>متخصصين مصريين</h4>
+                <p>نعرف كل عربية في السوق</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="animate-on-scroll">
+        <h2 class="section-title">آراء عملائنا</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial active">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"الصراحة الفرق يجنن! عربيتي كانت بطيئة أوي، دلوقتي زي الصاروخ 🚀 الخدمة ممتازة والسعر مناسب"</p>
+                <div class="customer-info">أحمد محمد - تويوتا كامري 2015</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"أحسن قرار عملته إني ركّبت سوفت وير MKKAY. الشاشة الجديدة تجنن وكل حاجة بقت smooth"</p>
+                <div class="customer-info">فاطمة السيد - هيونداي إلنترا 2018</div>
+            </div>
+            <div class="testimonial">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"المهندسين خبرة عالية وشرحوا كل حاجة. النتيجة فوق التوقعات، شكراً MKKAY 👏"</p>
+                <div class="customer-info">خالد عبدالله - مرسيدس C200 2014</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="animate-on-scroll">
+        <h2 class="section-title">تواصل معانا</h2>
+        <div class="contact-form">
+<!-- modify this form HTML and place wherever you want your form -->
+<form action="https://formspree.io/f/mzdyggeq" method="POST">
+    <div class="form-group">
+        <label>الإيميل الخاص بك:</label>
+        <input type="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label>رسالتك:</label>
+        <textarea name="message" required></textarea>
+    </div>
+    <div class="form-group">
+        <label>الاسم الكامل</label>
+        <input type="text" name="name">
+    </div>
+    <div class="form-group">
+        <label>رقم التليفون</label>
+        <input type="tel" name="phone">
+    </div>
+    <div class="form-group">
+        <label>نوع العربية</label>
+        <select name="car">
+            <option value="">اختر موديل العربية</option>
+            <option>تويوتا كامري</option>
+            <option>هيونداي إلنترا</option>
+            <option>مرسيدس C-Class</option>
+            <option>بيجو 508</option>
+            <option>أخرى</option>
+        </select>
+    </div>
+    <button type="submit" class="submit-btn">إرسال <i class="fas fa-paper-plane"></i></button>
+</form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://instagram.com/MKKAY" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/97433982213" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:97433982213"><i class="fas fa-phone"></i></a>
+        </div>
+        <p>&copy; 2024 MKKAY Automotive Software. جميع الحقوق محفوظة.</p>
+    </footer>
+
+
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+header.style.background = 'rgba(18, 18, 18, 0.98)';
+            } else {
+header.style.background = 'rgba(18, 18, 18, 0.95)';
+            }
+        });
+
+        // Testimonial Slider
+        const testimonials = document.querySelectorAll('.testimonial');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonials.forEach((testimonial, i) => {
+                testimonial.classList.toggle('active', i === index);
+            });
+        }
+
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact Form - Send to email
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const phone = formData.get('phone');
+            const car = formData.get('car');
+            const message = formData.get('message');
+            
+            const subject = encodeURIComponent(`رسالة جديدة من ${name} - ${car}`);
+            const body = encodeURIComponent(`الاسم: ${name}\\nالتليفون: ${phone}\\nالعربية: ${car}\\nالرسالة: ${message}`);
+            
+            const mailtoLink = `mailto:kimobest2005@gmail.com?subject=${subject}&body=${body}`;
+            window.location.href = mailtoLink;
+            
+            this.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Chat Functionality
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWindow = document.getElementById('chat-window');
+        const chatClose = document.getElementById('chat-close');
+        const chatInput = document.getElementById('chat-input');
+        const chatSend = document.getElementById('chat-send');
+        const chatMessages = document.getElementById('chat-messages');
+
+        let messages = JSON.parse(localStorage.getItem('chatMessages')) || [];
+
+        function renderMessages() {
+            chatMessages.innerHTML = '';
+            messages.forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `chat-message ${msg.type}`;
+                messageDiv.textContent = msg.text;
+                chatMessages.appendChild(messageDiv);
+            });
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addMessage(text, type) {
+            messages.push({ text, type });
+            localStorage.setItem('chatMessages', JSON.stringify(messages));
+            renderMessages();
+        }
+
+        function sendMessage() {
+            const text = chatInput.value.trim();
+            if (text) {
+                addMessage(text, 'user');
+                chatInput.value = '';
+
+                // Simulate bot reply
+                setTimeout(() => {
+                    const replies = [
+                        'تم استلام رسالتك! سنرد عليك قريباً 📞',
+                        'شكراً لتواصلك مع MKKAY 🚗 كيف نقدر نساعدك؟',
+                        'رسالتك وصلت للفريق! شوف الخدمات في الأقسام أعلاه ✨',
+                        'ممتاز! هل تريد حجز موعد أو استشارة مجانية؟ 📅'
+                    ];
+                    const reply = replies[Math.floor(Math.random() * replies.length)];
+                    addMessage(reply, 'bot');
+                }, 1000);
+            }
+        }
+
+        chatToggle.addEventListener('click', () => {
+            chatWindow.classList.remove('hidden');
+            setTimeout(() => chatWindow.classList.add('show'), 10);
+            renderMessages();
+            chatInput.focus();
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('show');
+            setTimeout(() => chatWindow.classList.add('hidden'), 300);
+        });
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Clear chat on request (optional)
+        chatInput.addEventListener('blur', () => {
+            if (chatInput.value === '/clear') {
+                messages = [];
+                localStorage.removeItem('chatMessages');
+                renderMessages();
+            }
+        });
+    </script>
+</body>
+</html>
